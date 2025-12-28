@@ -1,0 +1,12 @@
+node_modules/
+dashboard/node_modules/
+dist/
+dashboard/build/
+traces/*.json
+!traces/.gitkeep
+.DS_Store
+.env
+.vscode/
+npm-debug.log*
+*.log
+

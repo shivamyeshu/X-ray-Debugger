@@ -1,0 +1,185 @@
+{
+  "trace_id": "trace-1766898956217-3pf2v0z",
+  "workflow": "competitor_selection",
+  "started_at": "2025-12-28T05:15:56.217Z",
+  "ended_at": "2025-12-28T05:15:56.223Z",
+  "duration_ms": 6,
+  "status": "partial",
+  "steps": [
+    {
+      "step_id": "step-1766898956217-9kg1njh",
+      "step_name": "generate_keywords",
+      "input": "ProBrand Steel Bottle 32oz Insulated",
+      "output": [
+        "probrand steel bottle 32oz insulated stainless steel water bottle insulated",
+        "vacuum insulated bottle 32oz probrand",
+        "sports water bottle steel bottle"
+      ],
+      "reasoning": "Extracted 3 search keywords from product title \"ProBrand Steel Bottle 32oz Insulated\". Keywords focus on material (stainless steel), insulation type (vacuum insulated), size (32oz), and product category (sports water bottle).",
+      "status": "success",
+      "metadata": {
+        "duration_ms": 1,
+        "timestamp": "2025-12-28T05:15:56.217Z",
+        "keyword_count": 3,
+        "extraction_method": "mock_llm"
+      }
+    },
+    {
+      "step_id": "step-1766898956219-mjwizbf",
+      "step_name": "search_products",
+      "input": [
+        "probrand steel bottle 32oz insulated stainless steel water bottle insulated",
+        "failure"
+      ],
+      "output": [
+        {
+          "id": "B01ABC1234",
+          "title": "Cheap Bottle Generic Water Bottle 32oz Plastic",
+          "price": 5.99,
+          "rating": 3,
+          "reviews": 12,
+          "category": "Sports & Outdoors"
+        },
+        {
+          "id": "B02DEF5678",
+          "title": "Low Rating Water Bottle 32oz Stainless Steel",
+          "price": 25,
+          "rating": 3.2,
+          "reviews": 1200,
+          "category": "Sports & Outdoors"
+        },
+        {
+          "id": "B03GHI9012",
+          "title": "Premium Luxury Water Bottle 32oz Gold Plated Insulated",
+          "price": 150,
+          "rating": 4.8,
+          "reviews": 5000,
+          "category": "Sports & Outdoors"
+        },
+        {
+          "id": "B05MNO7890",
+          "title": "Replacement Lid for Water Bottle - Universal Fit",
+          "price": 6.99,
+          "rating": 3.9,
+          "reviews": 234,
+          "category": "Sports & Outdoors"
+        }
+      ],
+      "reasoning": "Searched for products matching keyword \"probrand steel bottle 32oz insulated stainless steel water bottle insulated\". Found 5 candidate products in failure scenario. Results include products from similar categories with comparable specifications.",
+      "status": "success",
+      "metadata": {
+        "duration_ms": 1,
+        "timestamp": "2025-12-28T05:15:56.219Z",
+        "search_query": "probrand steel bottle 32oz insulated stainless steel water bottle insulated",
+        "results_count": 5,
+        "scenario": "failure"
+      }
+    },
+    {
+      "step_id": "step-1766898956220-d8cruhq",
+      "step_name": "filter_and_select",
+      "input": [
+        [
+          {
+            "id": "B01ABC1234",
+            "title": "Cheap Bottle Generic Water Bottle 32oz Plastic",
+            "price": 5.99,
+            "rating": 3,
+            "reviews": 12,
+            "category": "Sports & Outdoors"
+          },
+          {
+            "id": "B02DEF5678",
+            "title": "Low Rating Water Bottle 32oz Stainless Steel",
+            "price": 25,
+            "rating": 3.2,
+            "reviews": 1200,
+            "category": "Sports & Outdoors"
+          },
+          {
+            "id": "B03GHI9012",
+            "title": "Premium Luxury Water Bottle 32oz Gold Plated Insulated",
+            "price": 150,
+            "rating": 4.8,
+            "reviews": 5000,
+            "category": "Sports & Outdoors"
+          },
+          {
+            "id": "B05MNO7890",
+            "title": "Replacement Lid for Water Bottle - Universal Fit",
+            "price": 6.99,
+            "rating": 3.9,
+            "reviews": 234,
+            "category": "Sports & Outdoors"
+          }
+        ],
+        {
+          "id": "B0XYZ123",
+          "title": "ProBrand Steel Bottle 32oz Insulated",
+          "price": 29.99,
+          "rating": 4.2,
+          "reviews": 1247,
+          "category": "Sports & Outdoors"
+        },
+        14.99,
+        59.98,
+        3.8,
+        100
+      ],
+      "output": null,
+      "reasoning": "No products passed the filters. Evaluated 4 candidates, all were rejected. This indicates the search criteria may be too strict or the product category has limited options.",
+      "status": "failure",
+      "warnings": [
+        "All 4 products failed filtering",
+        "Cheap Bottle Generic Water Bottle 32oz Plastic: Price $5.99 below minimum $14.99, Rating 3 below minimum 3.8, Reviews 12 below minimum 100",
+        "Low Rating Water Bottle 32oz Stainless Steel: Rating 3.2 below minimum 3.8",
+        "Premium Luxury Water Bottle 32oz Gold Plated Insulated: Price $150 above maximum $59.98",
+        "Replacement Lid for Water Bottle - Universal Fit: Price $6.99 below minimum $14.99"
+      ],
+      "metadata": {
+        "duration_ms": 1,
+        "timestamp": "2025-12-28T05:15:56.220Z",
+        "candidates_evaluated": 4,
+        "candidates_passed": 0,
+        "candidates_failed": 4,
+        "failed_details": [
+          {
+            "product_id": "B01ABC1234",
+            "product_title": "Cheap Bottle Generic Water Bottle 32oz Plastic",
+            "rejection_reasons": [
+              "Price $5.99 below minimum $14.99",
+              "Rating 3 below minimum 3.8",
+              "Reviews 12 below minimum 100"
+            ]
+          },
+          {
+            "product_id": "B02DEF5678",
+            "product_title": "Low Rating Water Bottle 32oz Stainless Steel",
+            "rejection_reasons": [
+              "Rating 3.2 below minimum 3.8"
+            ]
+          },
+          {
+            "product_id": "B03GHI9012",
+            "product_title": "Premium Luxury Water Bottle 32oz Gold Plated Insulated",
+            "rejection_reasons": [
+              "Price $150 above maximum $59.98"
+            ]
+          },
+          {
+            "product_id": "B05MNO7890",
+            "product_title": "Replacement Lid for Water Bottle - Universal Fit",
+            "rejection_reasons": [
+              "Price $6.99 below minimum $14.99"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total_steps": 3,
+    "failed_steps": 1,
+    "warnings": 5
+  }
+}

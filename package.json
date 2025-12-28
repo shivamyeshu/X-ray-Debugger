@@ -1,0 +1,29 @@
+{
+  "name": "xray-debugger",
+  "version": "1.0.0",
+  "description": "X-Ray Debugger - Decision Transparency for Multi-Step Systems",
+  "main": "dist/library/index.js",
+  "scripts": {
+    "build": "tsc",
+    "demo:happy": "npm run build && ts-node src/demo/demo.ts happy",
+    "demo:failure": "npm run build && ts-node src/demo/demo.ts failure",
+    "demo:all": "npm run demo:happy && npm run demo:failure",
+    "copy-traces": "node -e \"const fs=require('fs');const path=require('path');const dir='dashboard/public/traces';if(!fs.existsSync(dir))fs.mkdirSync(dir,{recursive:true});const files=fs.readdirSync('traces').filter(f=>f.endsWith('.json'));files.forEach(f=>fs.copyFileSync(path.join('traces',f),path.join(dir,f)));const list=files.map(f=>f);fs.writeFileSync(path.join(dir,'list.json'),JSON.stringify(list));console.log('✓ Traces copied to dashboard/public/traces/');\"",
+    "dashboard": "cd dashboard && npm start",
+    "start": "npm run demo:all && npm run copy-traces && npm run dashboard"
+  },
+  "keywords": [
+    "debugging",
+    "tracing",
+    "observability",
+    "ai-pipelines"
+  ],
+  "author": "Shivam",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2"
+  }
+}
+
